@@ -1,26 +1,207 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   🎨 SISTEMA DE DISEÑO - Dashboard Moderno
+   Inspirado en diseño de Dribbble
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colores Base */
+  --color-background: 248 250 252;
+  --color-surface: 255 255 255;
+  --color-text-primary: 15 23 42;
+  --color-text-secondary: 100 116 139;
+  --color-text-muted: 148 163 184;
+  
+  /* Colores Vibrantes */
+  --color-primary: 59 130 246;      /* Azul brillante */
+  --color-secondary: 139 92 246;    /* Púrpura */
+  --color-accent: 236 72 153;       /* Rosa/Magenta */
+  --color-success: 34 197 94;       /* Verde */
+  --color-warning: 251 191 36;      /* Amarillo */
+  --color-danger: 239 68 68;        /* Rojo */
+  --color-info: 14 165 233;         /* Cyan */
+  
+  /* Bordes y Sombras */
+  --color-border: 226 232 240;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.03);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --color-background: 15 23 42;
+  --color-surface: 30 41 59;
+  --color-text-primary: 248 250 252;
+  --color-text-secondary: 148 163 184;
+  --color-text-muted: 100 116 139;
+  
+  --color-primary: 96 165 250;
+  --color-secondary: 167 139 250;
+  --color-accent: 244 114 182;
+  --color-success: 74 222 128;
+  --color-warning: 253 224 71;
+  --color-danger: 248 113 113;
+  --color-info: 34 211 238;
+  
+  --color-border: 51 65 85;
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BASE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@layer base {
+  * {
+    @apply border-[rgb(var(--color-border))];
+  }
+
+  body {
+    @apply bg-[rgb(var(--color-background))] text-[rgb(var(--color-text-primary))];
+    @apply antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COMPONENTES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@layer components {
+  /* Cards Modernos con sombras suaves */
+  .card {
+    @apply bg-[rgb(var(--color-surface))];
+    @apply rounded-xl sm:rounded-2xl p-4 sm:p-6;
+    @apply border border-[rgb(var(--color-border))];
+    box-shadow: var(--shadow-card);
+    @apply transition-all duration-200;
+  }
+  
+  .card:hover {
+    @apply shadow-md -translate-y-0.5;
+  }
+  
+  .metric-card {
+    @apply card p-3 sm:p-5;
+  }
+  
+  /* Botones Modernos con Gradientes */
+  .btn {
+    @apply px-4 sm:px-6 py-2 sm:py-3 rounded-xl text-sm font-medium;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+      @apply inline-flex items-center justify-center gap-2
+        h-9 px-3 rounded-xl
+        border border-[rgb(var(--color-border))]
+        bg-[rgb(var(--color-surface-elevated))]
+        text-[rgb(var(--color-text-primary))]
+        text-xs sm:text-sm font-medium
+        shadow-[var(--shadow-sm)]
+        hover:bg-[rgb(var(--color-surface-overlay))]
+        active:translate-y-px
+        focus-visible:outline-none focus-visible:ring-2
+        focus-visible:ring-[rgb(var(--color-primary))]
+        focus-visible:ring-offset-2
+        focus-visible:ring-offset-[rgb(var(--color-background))]
+        disabled:opacity-50 disabled:pointer-events-none;
+  }
+  
+  .btn-accent {
+    @apply bg-gradient-to-r from-[rgb(var(--color-accent))] to-[rgb(var(--color-secondary))];
+    @apply text-white shadow-md;
+    @apply hover:shadow-lg hover:scale-105;
+  }
+  
+  /* Badges Coloridos */
+  .badge {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium;
+  }
+  
+  .badge-success {
+    @apply bg-[rgb(var(--color-success)/.1)] text-[rgb(var(--color-success))];
+  }
+  
+  .badge-warning {
+    @apply bg-[rgb(var(--color-warning)/.1)] text-[rgb(var(--color-warning))];
+  }
+  
+  .badge-danger {
+    @apply bg-[rgb(var(--color-danger)/.1)] text-[rgb(var(--color-danger))];
+  }
+  
+  /* Status Dots con animación */
+  .status-dot {
+    @apply w-2.5 h-2.5 rounded-full inline-block;
+  }
+  
+  .status-online {
+    @apply bg-[rgb(var(--color-success))];
+    animation: pulse-glow 2s infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgb(var(--color-success) / 0.7);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 0 8px rgb(var(--color-success) / 0);
+    }
+  }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   UTILITIES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-[rgb(var(--color-primary))] to-[rgb(var(--color-accent))];
+    @apply bg-clip-text text-transparent;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[rgb(var(--color-background))];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[rgb(var(--color-border))] rounded-full;
+}
+
+/* WCAG */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
