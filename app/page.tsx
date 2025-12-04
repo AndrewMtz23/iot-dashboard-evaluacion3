@@ -3,26 +3,10 @@
 import { useEffect, useState } from "react";
 import { AppearanceToggle } from "@/components/appearance-toggle";
 import { ConfirmModal } from "@/components/confirm-modal";
-import { 
-  Wifi,
-  WifiOff,
-  Power,
-  PowerOff,
-  Zap,
-  Download,
-  Clock,
-  RefreshCw,
-  Hash
-} from "lucide-react";
-import {
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-} from "recharts";
+import Image from "next/image";
+import tetoImg from "@/public/tetooo.png";
+import { Wifi, WifiOff, Power, PowerOff, Zap, Download, Clock, RefreshCw, Hash } from "lucide-react";
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid, } from "recharts";
 
 const MAX_DATA_POINTS = 60;
 
@@ -171,7 +155,7 @@ export default function Dashboard() {
         {/* HEADER - Responsive stack en móvil */}
         <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <h1 className="text-2xl sm:text-3xl font-bold text-[rgb(var(--color-text-primary))]">
-            Dashboard
+            Dashboard Evaluacion 3
           </h1>
           
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
@@ -197,15 +181,27 @@ export default function Dashboard() {
           
           {/* Broker Name */}
           <div className="card">
-            <h3 className="text-xs sm:text-sm font-semibold text-[rgb(var(--color-text-secondary))] mb-2 sm:mb-3">
-              Broker Name
-            </h3>
-            <p className="text-base sm:text-lg font-bold text-[rgb(var(--color-text-primary))] mb-1">
-              MQTT University
-            </p>
-            <p className="text-xs text-[rgb(var(--color-text-muted))]">
-              Run on MQTT Protocol
-            </p>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-xs sm:text-sm font-semibold text-[rgb(var(--color-text-secondary))] mb-2 sm:mb-3">
+                  Broker Name
+                </h3>
+                <p className="text-base sm:text-lg font-bold text-[rgb(var(--color-text-primary))] mb-1">
+                  MQTT University
+                </p>
+                <p className="text-xs text-[rgb(var(--color-text-muted))]">
+                  Run on MQTT Protocol
+                </p>
+              </div>
+
+              <Image
+                src={tetoImg}
+                alt="Teto"
+                width={64}
+                height={64}
+                className="shrink-0 rounded-2xl"
+              />
+            </div>
           </div>
 
           {/* Data Limit - Circular Progress - Más pequeño en móvil */}

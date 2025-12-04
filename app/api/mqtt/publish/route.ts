@@ -19,14 +19,6 @@
  * - led_off: Apagar LED  
  * - led_auto: Modo automático (sensor controla LED)
  * - ota_update: Iniciar actualización OTA del firmware
- * 
- * SEGURIDAD:
- * - Lista blanca de comandos permitidos
- * - Validación de formato JSON
- * - Timeout de 12 segundos
- * - Sin reintentos automáticos
- * 
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  */
 
 import * as mqtt from "mqtt";
